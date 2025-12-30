@@ -31,6 +31,15 @@ services:
     deploy:
       replicas: 1
 
+  activity-service:
+    image: activity-service:latest
+    ports:
+      - "3003:3003"
+    networks:
+      - micro-net
+    deploy:
+      replicas: 1
+
   api-gateway:
     image: api-gateway:1.0
     ports:

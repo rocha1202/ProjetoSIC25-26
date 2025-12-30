@@ -38,6 +38,16 @@ services:
     depends_on:
       - mongodb
     networks: [micro-net]
+  
+  activity-service:
+    build: ./activity-service
+    ports:
+      - "3003:3003"
+    environment:
+      MONGODB_URL: mongodb://root:pass123@mongodb:27017
+    depends_on:
+      - mongodb
+    networks: [micro-net]
 
   rabbitmq:
     image: rabbitmq:3-management
