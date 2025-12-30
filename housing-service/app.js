@@ -1,27 +1,19 @@
 const express = require("express");
 const app = express();
 
+const housingRoutes = require("./routes/housing.routes");
+const bookingRoutes = require("./routes/booking.routes");
+const auth = require("./middleware/auth");
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.json({
-    service: "Housing Service",
-    status: "running"
-  });
+  res.json({ service: "Housing Service", status: "running" });
 });
 
-/* Exemplo de rotas */
-//ver todas as casas nao percisa de autenticação
+app.use("/housing", auth, housingRoutes);
+app.use("/bookings", auth, bookingRoutes);
 
-
-app.get("/housing", (req, res) => {
-  res.json([]);
-});
-
-app.post("/housing", (req, res) => {
-  res.status(201).json({ message: "Housing created" });
-});
-
-app.listen(3002, () => {
-  console.log("Housing Service running on port 3002");
-});
+app.listen(3002, () =>
+  console.log("Housing Service running on port 3002")
+);
