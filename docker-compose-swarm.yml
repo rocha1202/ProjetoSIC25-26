@@ -40,6 +40,15 @@ services:
     deploy:
       replicas: 1
 
+  review-service:
+    image: review-service:latest
+    ports:
+      - "3004:3004"
+    networks:
+      - micro-net
+    deploy:
+      replicas: 1
+
   api-gateway:
     image: api-gateway:1.0
     ports:
