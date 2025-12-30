@@ -70,6 +70,15 @@ environment:
   networks:
     - micro-net
 
+  notification-service:
+    image: notification-service:latest
+    ports:
+      - "3005:3005"
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      - rabbitmq
+
 networks:
   micro-net:
     driver: overlay
