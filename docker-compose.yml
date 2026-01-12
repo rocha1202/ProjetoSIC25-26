@@ -48,6 +48,16 @@ services:
     depends_on:
       - mongodb
     networks: [micro-net]
+  
+  review-service:
+    build: ./review-service
+    ports:
+      - "3004:3004"
+    environment:
+      MONGODB_URL: mongodb://root:pass123@mongodb:27017
+    depends_on:
+      - mongodb
+    networks: [micro-net]
 
   rabbitmq:
     image: rabbitmq:3-management
@@ -60,6 +70,15 @@ services:
       RABBITMQ_DEFAULT_PASS: guest
     networks:
       - micro-net
+  
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "3005:3005"
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      - rabbitmq 
 
 networks:
    micro-net:

@@ -40,6 +40,15 @@ services:
     deploy:
       replicas: 1
 
+  review-service:
+    image: review-service:latest
+    ports:
+      - "3004:3004"
+    networks:
+      - micro-net
+    deploy:
+      replicas: 1
+
   api-gateway:
     image: api-gateway:1.0
     ports:
@@ -60,6 +69,15 @@ environment:
   RABBITMQ_DEFAULT_PASS: guest
   networks:
     - micro-net
+
+  notification-service:
+    image: notification-service:latest
+    ports:
+      - "3005:3005"
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      - rabbitmq
 
 networks:
   micro-net:
