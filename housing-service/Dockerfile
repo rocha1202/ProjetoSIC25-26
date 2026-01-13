@@ -1,18 +1,13 @@
-# Use Node 20 as the base image
-FROM node:20
+FROM python:3.14.2-slim
 
-# Set working directory
 WORKDIR /app
 
-# Copy package.json and install dependencies
-COPY package*.json ./
-RUN npm install
+COPY requirements.txt .
 
-# Copy the rest of the app
-COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Expose the port the app runs on
+COPY src ./src
+
 EXPOSE 3002
 
-# Command to run the app
-CMD ["node", "app.js"]
+CMD ["python", "src/app.py"]
