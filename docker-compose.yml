@@ -13,7 +13,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: admin1234
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
@@ -151,6 +151,22 @@ services:
       - rabbitmq
     networks:
       - micro-net
+
+  users-service:
+    build: ./users-service
+    container_name: users-service
+    restart: always
+    ports:
+      - "3006:3001"
+    environment:
+      MONGODB_URL: mongodb://root:pass123@mongodb:27017
+      JWT_SECRET: supersecretkey
+    depends_on:
+      - mongodb
+      - auth-service
+    networks:
+      - micro-net
+    
 
   # -------------------------
   # API GATEWAY
