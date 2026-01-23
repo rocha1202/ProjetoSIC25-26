@@ -1,20 +1,22 @@
 const express = require("express");
 const startConsumer = require("./rabbitmq/consumer");
-const { sendEvent } = require("./rabbitmq/producer");
+const notificationRoutes = require("./routes/notification.routes");
+const setupSwagger = require("./config/swagger");
 
 const app = express();
 app.use(express.json());
+
+// Swagger
+setupSwagger(app);
 
 app.get("/", (req, res) => {
   res.json({ service: "Notification Service", status: "running" });
 });
 
-/* Endpoint para receber eventos HTTP */
-app.post("/events", async (req, res) => {
-  await sendEvent(req.body);
-  res.status(202).send();
-});
+// Rotas
+app.use("/", notificationRoutes);
 
+// RabbitMQ consumer
 startConsumer();
 
 app.listen(3005, () =>

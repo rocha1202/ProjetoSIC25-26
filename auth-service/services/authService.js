@@ -25,9 +25,10 @@ const token = jwt.sign(
     email: user.email,
     role: user.role
   },
-  JWT_SECRET,
+  process.env.JWT_SECRET,
   { expiresIn: "1d" }
 );
+
 
   return { token, user };
 }

@@ -2,9 +2,13 @@ const express = require("express");
 const app = express();
 
 const auth = require("./middleware/auth.js");
-const reviewRoutes = require("./routes/review.routes.js");
+const reviewRoutes = require("./routes/reviews.routes.js");
+const setupSwagger = require("./config/swagger.js");
 
 app.use(express.json());
+
+// Swagger UI
+setupSwagger(app);
 
 app.get("/", (req, res) => {
   res.json({ service: "Review Service", status: "running" });

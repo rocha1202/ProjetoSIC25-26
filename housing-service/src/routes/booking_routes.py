@@ -9,9 +9,29 @@ from src.services.booking_service import (
 
 booking_bp = Blueprint("bookings", __name__)
 
-# Create booking (STUDENT)
 @booking_bp.post("/")
 def create():
+    """
+    Create booking (STUDENT only)
+    ---
+    tags:
+      - Bookings
+    security:
+      - Bearer: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              housing_id: {type: integer}
+              start_date: {type: string}
+              end_date: {type: string}
+    responses:
+      201:
+        description: Booking created
+    """
     error = require_roles(["STUDENT"])()
     if error:
         return error
@@ -20,18 +40,45 @@ def create():
     data["user_id"] = g.user["id"]
     return jsonify(create_booking(data)), 201
 
-# User bookings (STUDENT)
+
 @booking_bp.get("/user")
 def user_bookings():
+    """
+    Get bookings for logged-in student
+    ---
+    tags:
+      - Bookings
+    security:
+      - Bearer: []
+    responses:
+      200:
+        description: List of user bookings
+    """
     error = require_roles(["STUDENT"])()
     if error:
         return error
 
     return jsonify(get_user_bookings(g.user["id"]))
 
-# Cancel booking (STUDENT)
+
 @booking_bp.delete("/<int:booking_id>")
 def cancel(booking_id):
+    """
+    Cancel booking (STUDENT only)
+    ---
+    tags:
+      - Bookings
+    security:
+      - Bearer: []
+    parameters:
+      - name: booking_id
+        in: path
+        type: integer
+        required: true
+    responses:
+      204:
+        description: Booking cancelled
+    """
     error = require_roles(["STUDENT"])()
     if error:
         return error
@@ -39,9 +86,20 @@ def cancel(booking_id):
     delete_booking(booking_id)
     return "", 204
 
-# Admin view (ADMIN)
+
 @booking_bp.get("/")
 def list_all():
+    """
+    List all bookings (ADMIN only)
+    ---
+    tags:
+      - Bookings
+    security:
+      - Bearer: []
+    responses:
+      200:
+        description: List of all bookings
+    """
     error = require_roles(["ADMIN"])()
     if error:
         return error

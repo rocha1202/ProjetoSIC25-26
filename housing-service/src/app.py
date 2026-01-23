@@ -2,15 +2,18 @@ from flask import Flask
 from src.middleware.auth import auth_middleware
 from src.routes.housing_routes import housing_bp
 from src.routes.booking_routes import booking_bp
+from src.config.swagger import init_swagger
 
 app = Flask(__name__)
 
-# Middleware global (equivalente ao app.use(auth) do Express)
+# Swagger
+init_swagger(app)
+
+# Middleware global
 @app.before_request
 def apply_auth():
     return auth_middleware()
 
-# Rota pública
 @app.get("/")
 def root():
     return {"service": "Housing Service", "status": "running"}
