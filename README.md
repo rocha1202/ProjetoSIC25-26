@@ -42,6 +42,6 @@ Communication between members of the team:
 
 # 🚀 Running the Project
 ```sh
-cd 
+docker compose up --build
 ```
 
